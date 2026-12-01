@@ -50,7 +50,7 @@ node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage=false te
 
 ### Expected failures
 
-Some tests fail on purpose-found defects in the library, so `npm test` currently reports failing tests. The library source is not changed to hide them. See `docs/bug_reports/` once that folder is merged.
+Some tests fail because they expose real defects in the library, so `npm test` currently reports failing tests. The library source is not changed to hide them. The defects are written up in `docs/bug_reports/`.
 
 ## Continuous integration
 
