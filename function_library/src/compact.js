@@ -12,7 +12,8 @@
  * // => [1, 2, 3]
  */
 function compact(array) {
-  let resIndex = -1
+  // FIX BUG-03: was -1, so the first value was written to index -1
+  let resIndex = 0
   const result = []
 
   for (const value of array) {
