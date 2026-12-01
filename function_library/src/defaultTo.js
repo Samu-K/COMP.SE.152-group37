@@ -17,7 +17,8 @@
  * // => 10
  */
 function defaultTo(value, defaultValue) {
-  return value == null ? defaultValue : value
+  // FIX BUG-09: NaN is also replaced, as documented
+  return (value == null || value !== value) ? defaultValue : value
 }
 
 export default defaultTo
