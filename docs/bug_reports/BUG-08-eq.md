@@ -5,7 +5,7 @@
 | Function | `eq` (`src/eq.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/eq.test.js` (1 failing test) |
 
 ## 1. Identification
@@ -19,7 +19,7 @@
 The implementation is `value == other || (value !== value && other !== other)`. `==` applies type coercion. It must be `===`. The NaN branch is correct.
 
 ## 4. Resolution
-Not fixed. Proposed fix: `value === other`.
+Fixed. Change made: `value === other`.
 
 ## 5. Information
 Other functions that rely on `eq` could treat different values as the same.

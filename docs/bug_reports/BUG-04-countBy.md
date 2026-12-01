@@ -5,7 +5,7 @@
 | Function | `countBy` (`src/countBy.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/countBy.test.js` (2 failing tests) |
 
 ## 1. Identification
@@ -20,7 +20,7 @@ Counts are lower by one for every key.
 When a key is first seen the code calls `baseAssignValue(result, key, 0)` which starts the counter at `0` instead of `1`. Later occurrences increment it correctly.
 
 ## 4. Resolution
-Not fixed. Proposed fix: initialise with `1`.
+Fixed. Change made: initialise with `1`.
 
 ## 5. Information
 A key seen exactly once reports `0`, so it looks like it never occurred.

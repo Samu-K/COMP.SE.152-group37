@@ -5,7 +5,7 @@
 | Function | `toString` (`src/toString.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/conversions.test.js` (1 failing test) |
 
 ## 1. Identification
@@ -19,7 +19,7 @@
 There is no early return for nullish values. They fall to the template literal `${value}`. Note the array branch already treats `null` items as empty (`[1, null, 3]` gives `"1,,3"`), so the behaviour is inconsistent. `camelCase(null)` also depends on this function.
 
 ## 4. Resolution
-Not fixed. Proposed fix: `if (value == null) return ''` at the top.
+Fixed. Change made: `if (value == null) return ''` at the top.
 
 ## 5. Information
 Visible text such as "null" could end up in a user interface.

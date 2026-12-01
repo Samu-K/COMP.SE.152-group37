@@ -5,7 +5,7 @@
 | Function | `chunk` (`src/chunk.js`) |
 | Severity | Critical |
 | Priority | BLOCKER |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/chunk.test.js` (6 failing tests), `tests/chunk.isolated.test.js` (1 failing test) |
 | Related scenario | E2E-2 (paging) |
 
@@ -25,7 +25,7 @@
 The loop body is `result[resIndex] = slice(array, index, (index += size))`. `resIndex` is declared and used as the write position but is never incremented (the original form is `result[resIndex++] = ...`). Every chunk overwrites index 0. The result array was pre-sized with `new Array(Math.ceil(length / size))`, so the remaining slots stay empty and the array length is right, which hides the problem from a length check.
 
 ## 4. Resolution
-Not fixed. Proposed fix: `result[resIndex++] = slice(array, index, (index += size))`.
+Fixed. Change made: `result[resIndex++] = slice(array, index, (index += size))`.
 
 ## 5. Information
 Critical for E2E-2: paging would show only the last page's products on the first page and blank pages after it, so most of the catalogue becomes unreachable. Page counts computed from `chunk(...).length` stay correct, which makes the fault easy to miss without checking contents.

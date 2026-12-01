@@ -5,7 +5,7 @@
 | Function | `compact` (`src/compact.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/compact.test.js` (3 failing tests) |
 
 ## 1. Identification
@@ -21,7 +21,7 @@ The first truthy value is missing from the result, and the returned array has a 
 `let resIndex = -1` combined with `result[resIndex++] = value` writes the first value to index `-1` (a normal property, not an array element) and then to `0`, `1`, ... shifting everything wrong. `resIndex` must start at `0`.
 
 ## 4. Resolution
-Not fixed. Proposed fix: `let resIndex = 0`.
+Fixed. Change made: `let resIndex = 0`.
 
 ## 5. Information
 Silent data loss: the first valid element always disappears and no error is thrown.

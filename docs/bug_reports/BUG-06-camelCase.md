@@ -5,7 +5,7 @@
 | Function | `camelCase` (`src/camelCase.js`) |
 | Severity | Minor |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/strings.test.js` (5 failing tests) |
 
 ## 1. Identification
@@ -19,7 +19,7 @@
 The `reduce` over the words is started with the accumulator `' '` (a space) instead of `''`, so every result gets a leading space. Word splitting and casing are correct.
 
 ## 4. Resolution
-Not fixed. Proposed fix: initial value `''`.
+Fixed. Change made: initial value `''`.
 
 ## 5. Information
 Using the result as an identifier or object key would fail on lookups.

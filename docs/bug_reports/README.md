@@ -1,6 +1,6 @@
 # Bug reports
 
-Found while running the Part 2 unit tests. Each report follows the five lifecycle stages from the test plan (identification, specification, investigation, resolution, information). Severity and priority use the plan's scales. None of the bugs are fixed in `function_library/src/`. The failing tests are kept as evidence.
+Found while running the Part 2 unit tests. Each report follows the five lifecycle stages from the test plan (identification, specification, investigation, resolution, information). Severity and priority use the plan's scales. All bugs are fixed in `function_library/src/` (each change has a `FIX BUG-nn` code comment) and the tests that exposed them now pass and stay as regression tests.
 
 | ID | Function | Summary | Severity | Priority | Failing tests |
 |---|---|---|---|---|---|
@@ -15,4 +15,4 @@ Found while running the Part 2 unit tests. Each report follows the five lifecycl
 | [BUG-09](BUG-09-defaultTo.md) | `defaultTo` | `NaN` not replaced by default | Minor | FIX | 1 |
 | [BUG-10](BUG-10-chunk.md) | `chunk` | `resIndex` never incremented, only last chunk kept | Critical | BLOCKER | 7 |
 
-Total: 10 bugs. The unit tests for `add`, `reduce`, `map` and `capitalize` found no new bugs. The one `capitalize` failure (`capitalize(null)` gives `"null"`) is caused by BUG-07 in `toString`. `chunk` failures need the tests from the `tests-planned-functions` branch.
+Total: 10 bugs, all fixed. The unit tests for `add`, `reduce`, `map` and `capitalize` found no new bugs. The one `capitalize` failure (`capitalize(null)` gives `"null"`) is caused by BUG-07 in `toString`. `chunk` failures need the tests from the `tests-planned-functions` branch.

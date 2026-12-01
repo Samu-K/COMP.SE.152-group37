@@ -5,7 +5,7 @@
 | Function | `filter` (`src/filter.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/filter.test.js` (4 failing tests) |
 | Related scenario | E2E-2 (category search) |
 
@@ -25,7 +25,7 @@ Line `const result = [[]]` initialises the result with a nested empty array. Mat
 Impact: a store search with no hits would show one "empty" product entry, and `result.length === 0` checks fail.
 
 ## 4. Resolution
-Not fixed. Proposed fix: `const result = []`.
+Fixed. Change made: `const result = []`.
 
 ## 5. Information
 Reproduced by 4 automated tests. Fix and rerun of `tests/filter.test.js` should make them pass.

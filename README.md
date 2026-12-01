@@ -48,9 +48,9 @@ cd function_library
 node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage=false tests/slice.test.js
 ```
 
-### Expected failures
+### Known defects
 
-Some tests fail because they expose real defects in the library, so `npm test` currently reports failing tests. The library source is not changed to hide them. The defects are written up in `docs/bug_reports/`.
+The tests exposed 10 defects in the library. They are written up in `docs/bug_reports/` and fixed in `function_library/src/` (look for `FIX BUG-nn` comments).
 
 ## Continuous integration
 

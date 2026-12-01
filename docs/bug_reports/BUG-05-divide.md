@@ -5,7 +5,7 @@
 | Function | `divide` (`src/divide.js`) |
 | Severity | Critical |
 | Priority | BLOCKER |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/divide.test.js` (5 failing tests) |
 
 ## 1. Identification
@@ -20,7 +20,7 @@
 The callback passed to `createMathOperation` is `(dividend, divisor) => divisor / divisor`. The dividend is never used. Any non-zero divisor gives `1`, and a zero divisor gives `NaN` (0/0).
 
 ## 4. Resolution
-Not fixed. Proposed fix: `dividend / divisor`.
+Fixed. Change made: `dividend / divisor`.
 
 ## 5. Information
 Critical because the function never works for its single purpose, and the wrong value looks plausible (`1`), so it is easy to miss.

@@ -5,7 +5,7 @@
 | Function | `clamp` (`src/clamp.js`) |
 | Severity | Major |
 | Priority | FIX |
-| Status | Open, not fixed in source |
+| Status | Fixed in source, regression tests pass |
 | Found by | `tests/clamp.test.js` (3 failing tests) |
 
 ## 1. Identification
@@ -21,7 +21,7 @@
 The comparisons are reversed: `number >= upper ? number : upper` followed by `number <= lower ? number : lower`. These force the result to at least `upper`, then at most `lower`, so for `lower < upper` the result is always `lower`. They should be `number <= upper ? number : upper` and `number >= lower ? number : lower`.
 
 ## 4. Resolution
-Not fixed. Proposed fix: swap the two comparison operators.
+Fixed. Change made: swap the two comparison operators.
 
 ## 5. Information
 Any use of `clamp` for limiting quantities or page numbers would be wrong.
