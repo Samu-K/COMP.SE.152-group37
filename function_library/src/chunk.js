@@ -30,7 +30,8 @@ function chunk(array, size = 1) {
   const result = new Array(Math.ceil(length / size))
 
   while (index < length) {
-    result[resIndex] = slice(array, index, (index += size))
+    // FIX BUG-10: resIndex was never incremented
+    result[resIndex++] = slice(array, index, (index += size))
   }
   return result
 }
