@@ -28,6 +28,10 @@ function toString(value) {
   if (typeof value === 'string') {
     return value
   }
+  // FIX BUG-07: null and undefined give '' as documented, were 'null'/'undefined'
+  if (value == null) {
+    return ''
+  }
   if (Array.isArray(value)) {
     // Recursively convert values (susceptible to call stack limits).
     return `${value.map((other) => other == null ? other : toString(other))}`
