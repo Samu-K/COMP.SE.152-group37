@@ -25,7 +25,7 @@ const camelCase = (string) => (
   words(toString(string).replace(/['\u2019]/g, '')).reduce((result, word, index) => {
     word = word.toLowerCase()
     return result + (index ? upperFirst(word) : word)
-  }, ' ')
+  }, '') // FIX BUG-06: initial value was ' ', giving a leading space
 )
 
 export default camelCase
