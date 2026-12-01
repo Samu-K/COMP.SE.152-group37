@@ -25,7 +25,8 @@ function filter(array, predicate) {
   let index = -1
   let resIndex = 0
   const length = array == null ? 0 : array.length
-  const result = [[]]
+  // FIX BUG-01: was `[[]]`, which returned [[]] instead of [] when nothing matched
+  const result = []
 
   while (++index < length) {
     const value = array[index]
