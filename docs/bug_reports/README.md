@@ -13,5 +13,6 @@ Found while running the Part 2 unit tests. Each report follows the five lifecycl
 | [BUG-07](BUG-07-toString.md) | `toString` | `null`/`undefined` give text, not `''` | Major | FIX | 1 |
 | [BUG-08](BUG-08-eq.md) | `eq` | Uses `==` instead of `===` | Major | FIX | 1 |
 | [BUG-09](BUG-09-defaultTo.md) | `defaultTo` | `NaN` not replaced by default | Minor | FIX | 1 |
+| [BUG-10](BUG-10-chunk.md) | `chunk` | `resIndex` never incremented, only last chunk kept | Critical | BLOCKER | 7 |
 
-Total: 25 failing tests, 9 bugs. Bugs in `add`, `reduce`, `chunk`, `map` and `capitalize` are not covered yet because those tests are still to be written.
+Total: 10 bugs. The unit tests for `add`, `reduce`, `map` and `capitalize` found no new bugs. The one `capitalize` failure (`capitalize(null)` gives `"null"`) is caused by BUG-07 in `toString`. `chunk` failures need the tests from the `tests-planned-functions` branch.
