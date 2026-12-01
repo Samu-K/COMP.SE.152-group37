@@ -32,7 +32,8 @@ function countBy(collection, iteratee) {
     if (hasOwnProperty.call(result, key)) {
       ++result[key]
     } else {
-      baseAssignValue(result, key, 0)
+      // FIX BUG-04: first occurrence of a key counts as 1, was 0
+      baseAssignValue(result, key, 1)
     }
     return result
   }, {})
