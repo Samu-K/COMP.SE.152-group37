@@ -1,5 +1,6 @@
 [![Coverage Status](https://coveralls.io/repos/github/Samu-K/COMP.SE.152-group37/badge.svg?branch=main)](https://coveralls.io/github/Samu-K/COMP.SE.152-group37?branch=main)
 
+
 # COMP.SE.152 group 37: software testing assignment
 
 Unit tests and a CI pipeline for a JavaScript utility library (`function_library/`, a Lodash-style set of functions). The tests are written with Jest, run on every push by GitHub Actions, and coverage is reported to Coveralls.
